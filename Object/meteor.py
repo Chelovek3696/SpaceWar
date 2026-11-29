@@ -1,7 +1,7 @@
 import random
 
-from game_object import GameObject
-from settings import METEOR_SPEED, WIDTH
+from Meteoriti.Object.game_object import GameObject
+from Meteoriti.settings import WIDTH, METEOR_SPEED
 
 
 class Meteor(GameObject):

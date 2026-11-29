@@ -1,0 +1,3 @@
+WINDOW_TITLE = 'Meteoriti'
+SCORE_LABEL = 'Score'
+GAME_OVER_TEXT = 'GAME OVER!'

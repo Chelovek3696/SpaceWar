@@ -1,5 +1,5 @@
 import pygame
-from game_object import GameObject
+from Meteoriti.Object.game_object import GameObject
 from settings import WIDTH, HEIGHT, PLAYER_SPEED
 
 

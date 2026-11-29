@@ -1,37 +1,27 @@
-import pygame, sys
-
-from meteor import Meteor
-from settings import FPS, HEIGHT, WIDTH, PLAYER_SIZE, METEOR_SIZE
-from assets import load_image
-from player import Player
+import pygame, sys, texts
+from settings import FPS, HEIGHT, WIDTH
+from game import Game
 
 pygame.init()
 
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption('Space War')
+pygame.display.set_caption(texts.WINDOW_TITLE)
 clock = pygame.time.Clock()
-
-player_image = load_image('assets/player.png', PLAYER_SIZE)
-player = Player(player_image)
-
-meteor_image = load_image('assets/meteor.png', METEOR_SIZE)
-meteor = Meteor(meteor_image)
+game = Game()
 
 running = True
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+        game.handle_events(event)
     if not running:
         break
 
-    keys = pygame.key.get_pressed()
-    player.move(keys)
-    meteor.update()
 
-    screen.fill((15, 15, 30))
-    player.draw(screen)
-    meteor.draw(screen)
+    keys = pygame.key.get_pressed()
+    game.update(keys)
+    game.draw(screen)
 
     pygame.display.flip()
     clock.tick(FPS)
